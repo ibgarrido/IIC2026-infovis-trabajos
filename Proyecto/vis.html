@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.js"></script>
+    <script src="https://d3js.org/d3-geo-projection.v4.min.js"></script>
+    <title>OECD Graduates per countries </title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>OECD Graduates per countries</h1>
+
+        <h2>Statistics per OECD countries</h2>
+        <h1>Cartograma del mundo</h1>
+        <div id="vis-1"></div>
+        <br>
+        <br>
+
+        <div>
+            <div>
+            <button id="Limpiar">Limpiar filtros</button>
+            </div>
+            <div>
+                <h1 id="categoryHeader">Filtrado por: Default Category</h1>
+                <h5>Elegir categoria</h5>
+                <select id="by-category">
+                    <option value="porDefecto" selected>Elige un area</option>
+                    <option value="Field">Field</option>
+                    <option value="Level">Level</option>
+                    <option value="Institution">Institution</option>
+                </select>  
+                <h5>filtrar por año</h5>
+                <select id="by-year">
+                    <option value="porDefecto" selected>elige un año</option>
+                    <option value=2013>2013</option>
+                    <option value=2014>2014</option>
+                    <option value=2015>2015</option>
+                    <option value=2016>2016</option>
+                    <option value=2017>2017</option>
+                    <option value=2018>2018</option>
+                    <option value=2019>2019</option>
+                    <option value=2020>2020</option>
+                    <option value=2021>2021</option>
+                </select>
+            <div>
+                <h5>Filtrar por genero</h5>
+                <select id="by-gender">
+                    <option value="" selected>Elige una opcion</option>
+                    <option value="porDefecto">Todos</option>
+                    <option value="Female">Femenino</option>
+                    <option value="Male">Masculino</option>
+                </select>
+            </div>
+            <br>
+            <br>
+        </div>
+        <div id="vis-2">
+            <div id="info" class="info"></div>  
+            </div>
+
+    </div>
+        
+
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+body {
+    margin: 0 auto;
+    /* Puedes cambiar el color de fondo (background-color) si lo deseas */
+    background-color: rgb(15, 15, 15);
+    color: whitesmoke;
+    max-width: 1200px;
+    min-width: 500px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+h5 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+svg {
+    border: solid 4px white;
+}
+
+/* Completar este archivo con los que estime conveniente */
+
+/* Estilo para el efecto hover SOURCE: CHATGPT*/ 
+.circle.planet.demoran-poco:hover {
+    stroke-width: 15; /* Ancho aumentado al pasar el mouse */
+    stroke-opacity: 0.5; /* Opacidad aumentada al pasar el mouse (opcional) */
+}
+
+
+/*CUADRO DE PLANETAS*/
+.info-planeta {
+    position: absolute;
+    background-color: rgba(7, 227, 243, 0.8);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    pointer-events: none; /* Evitar que el cuadro emergente capture eventos de ratón SOURCE LINEA: CHATGPT*/
+    display: none; /* Ocultar inicialmente el cuadro emergente SOURCE LINEA: CHATGPT */ 
+  }
+
+/*CUADRO DE SATELITE*/
+.info-satelite {
+position: absolute;
+background-color: rgba(66, 77, 110, 0.8);
+color: white;
+padding: 10px;
+border-radius: 5px;
+pointer-events: none; /* Evitar que el cuadro emergente capture eventos de ratón SOURCE LINEA: CHATGPT */
+display: none; /* Ocultar inicialmente el cuadro emergente SOURCE LINEA: CHATGPT*/
+}
+
+/*OPACIDAD AL PONER EL CURSOR*/
+.satelite {
+    opacity: 1;
+}
+
+  /* Agrega una clase para aplicar opacidad cuando se activa el evento */
+.satelite.hovered {
+    opacity: 0.5;
+}
+

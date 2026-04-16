@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reportStyle.css">
+    <title>Proyecto</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Informe Proyecto</h1>
+        <p><i>Template</i> </p>
+        <h1>Visualizacion de datos OCDE sobre la educación superior</h1>
+
+        <div class="response">
+            <h3>Integrantes</h2>
+                <p>Ignacio Benjamin Garrido Bobadilla</p>
+        </div>
+
+        <div class="case">
+            <h2>Situación de dominio</h2>
+            <div class="response">
+                <h4>Contexto de la situación y la naturaleza de los datos</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>Para la presente visualización, se utilizaron 3 datasets iniciales extraidos de OECD Statistics:
+                    Estos fueron inicialmente extraidos como archivos CSV. Una vez hecho esto, se preprocesaron mediante la libreria Python para realizarles
+                    un proceso de limpieza. Este proceso se baso en eliminar filas con informarción redudante (Por ejemplo habia una que correspondia al total,
+                    el cual era igual a la suma del valor correspondiente de genero femenino mas masculino). Ademas, se eliminaron las columnas con informarción
+                    innecesaria para los objetivos de la visualización.
+                    En general, la informacion utilizada en los datasets finales es la siguiente:
+                    <ul>
+                        <li>Graduates By Field (Country: Pais, Gender: Genero, Year: año , Value: Cantidad de personas, Field: Campo Educacional) </li>
+                        <li>Graduates By Institution Type (Country: Pais, Gender: Genero, Year: Año, Value: Cantidad de personas, reference_sector: Tipo de institución)</li>
+                        <li>Graduates By educational Level (Country: Pais, Gender: Genero, Year: Año, Value: Cantidad de personas, education_level: Nivel educacional)</li>
+
+                        Donde Campo educacional corresponde a un area de las ciencias y humanidades, Tipo de institucion corresponde a si el modelo educativo dominante es publico,
+                        privado o mixto y Nivel educacional corresponde al grado academico mas popular por genero y por pais.
+                      </ul>
+                
+                El fin de esta visualización es garantizar que un analisis visual de la preponderancia de un determinado genero frente a un criterio de evaluacion
+                (Este criterio corresponde en este caso a Campo Educacional, Tipo de institucion y Nivel educacional).
+
+
+                En segundo lugar, se utiliza un archivo geojson liviano proporcionado por el Profesor, el cual sirve para modelar la ubicacion de los paises
+                mediante un cartograma.
+
+                Disclaimer: Para este trabajo se asumen solo dos generos (Femenino o 'Female' y Masculino o 'Male' pues asi fueron hechos por la fuente original)
+                    
+                </p>
+            </div>
+            <div class="response">
+                <h4>Fuente original de los datos</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>estos pueden extraerse de: <a href="https://stats.oecd.org/">https://stats.oecd.org/</a> .En cuanto al cartograma, este fue creado
+                    por el Profesor Hernan Valdivieso.</p>
+                
+            </div>
+            <div class="response">
+                <h4>Usuario objetivo</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>
+                    <p>El usuario objetivo de esta visualizacion corresponde a cualquier persona interesada en las tendencias por genero y equidad educadcional
+                    en los paises OECD.</p>
+                    <p>La idea de esta herramienta es mostrar la evolución de la educación superior en los paises OECD por genero a lo largo de los años (Desde el periodo 2013
+                     al 2021). Para ello el criterio de filtrado de los datos es mostrar siempre (En el cartograma) el genero con mayor cantidad de personas
+                    en un determinado criterio de evaluacion (Ejemplo: Campo educacional, Tipo de institucion o Nivel educacional). y que tan desigual es entre
+                    generos.</p>
+                </p>
+            </div>
+            <div class="response">
+                <h4>Uso de la herramienta</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>El principal uso de esta herramienta es visualizar la desigualdad por genero a nivel de educacion superior en los paises OECD 
+                    a lo largo del tiempo.
+
+                    Esta herramienta es interactiva, por lo que el usuario puede interactuar con ella filtrando datos por genero (Se pueden desplegar ambos, 
+                    masculino o femenino, lo cual permite comparar la cantidad de personas por genero por paises)
+                </p>
+            </div>
+
+        </div>
+
+        <div class="case">
+            <h2>Abstracción de datos</h2>
+            <div class="response">
+                <h4>Tipos de datos a utilizar en el proyecto</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                En general, los tipos de datos a utilizar son categoricos (paises, genero )
+                 y numeros (año, cantidad de personas (Value)). Ademas los datos singulares son Field (Campo educacional), Education_level (Nivel educacional),
+                  (Nivel educacional) y Reference_sector (Tipo de institucion).
+            </div>
+            <div class="response">
+                <h4>Tipos de atributos presente en los datos</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p><h1>Data OECD</h1>
+
+                    <!-- Table structure -->
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Nombre en dataset</th>
+                          <th>Descripcion</th>
+                          <th>Abstraccion</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Gender</td>
+                          <td>Corresponde a los generos de las personas ('Female' o 'Male')</td>
+                          <td>Categorico llave</td>
+                          
+                        </tr>
+                        <tr>
+                            <td>Country</td>
+                            <td> Corresponde al pais de origen de las personas</td>
+                            <td> Categorico llave </td>
+                            
+                            
+                        </tr>
+                        <tr>
+                            <td>Year</td>
+                            <td> Corresponde al año de la evaluacion</td>
+                            <td>Ordenamiento Secuencial no ciclico valor</td>
+
+                        </tr>
+                            <td>Value</td>
+                            <td>Corresponde a la cantidad de personas de un determinado genero en un año</td>
+                            <td>Ordenamiento divergente no ciclico valor</td>
+                        <tr>
+                        <tr>
+                            <td>Education_level*</td>
+                            <td>Corresponde al grado educacional mas popular por genero</td>
+                            <td> categorico cuantitavo valor</td>
+                        </tr>
+                        <tr>
+                            <td>Field*</td>
+                            <td> Corresponde al campo educacional (o area) </td>
+                            <td> categorico cuantitavo valor</td>
+                        </tr>
+                        <tr>
+                            <td>Reference_sector*</td>
+                            <td> Corresponde al tipo de institucion (Publica y/o privada)</td>
+                            <td> categorico cuantitavo valor</td>
+
+
+                        </tr>
+                      </tbody>
+                    </table></p>
+                    <td> Los datasets tienen mas columnas, sin embargo no las mencione ya que no fueron utilizadas.</td>
+            </div>
+        </div>
+
+        <div class="case">
+            <h2>Abstracción de tareas</h2>
+            <div class="response">
+                <h4> Tarea 1: mostrar la correlacion de la cantidad de personas del genero masculino versus el femenino</h4>
+                <p class="hint">
+                    No olvides que las acciones son: presentar, descubrir, anotar, producir, grabar, localizar, ubicar,
+                    navegar, explorar, identificar, comparar o resumir. Luego, los objetivos son posibles aspectos de
+                    los datos a observar. Como: distribución, proporción, valor, correlación, tendencia, outlier,
+                    feature, caminos, topología, extremos, entre otros.
+                </p>
+
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Acción: mostrar</h4>
+                <h4>Objetivo: correlacion</h4>
+                <p>Justificar la acción-objetivo con el dominio presentado: A partir de esta relacion el usuario podra obtener una correlacion visual de la desigualdad por genero a nivel
+                    de educacion superior en los criterios evaluativos 'mas comunes'. </p>
+            </div>
+            <div class="response">
+                <h4>Tarea 2: Mostrar la tendencia de individuos por genero en cada uno de los paises segun criterio evaluativo</h4>
+                <p class="hint">
+                    No olvides que las acciones son: presentar, descubrir, anotar, producir, grabar, localizar, ubicar,
+                    navegar, explorar, identificar, comparar o resumir. Luego, los objetivos son posibles aspectos de
+                    los datos a observar. Como: distribución, proporción, valor, correlación, tendencia, outlier,
+                    feature, caminos, topología, extremos, entre otros.
+                </p>
+
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Acción: Mostrar</h4>
+                <h4>Objetivo: Tendencia </h4>
+                <p>Justificar la acción-objetivo con el dominio presentado: Se permite mostrar comparativamente los valores de genero en cada uno de los paises, a modo de que visualmente el
+                    usuario.  </p>
+            </div>
+            <div class="response">
+                <h4>Tarea 3 Localizar la proporcion de personas por genero en cada uno de los paises</h4>
+                <p class="hint">
+                    No olvides que las acciones son: presentar, descubrir, anotar, producir, grabar, localizar, ubicar,
+                    navegar, explorar, identificar, comparar o resumir. Luego, los objetivos son posibles aspectos de
+                    los datos a observar. Como: distribución, proporción, valor, correlación, tendencia, outlier,
+                    feature, caminos, topología, extremos, entre otros.
+                </p>
+
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Acción: Localizar </h4>
+                <h4>Objetivo: Proporcion</h4>
+                <p>Justificar la acción-objetivo con el dominio presentado: Mediante el cartograma, se permite visualizar segun criterio evaluativo la proporcion de 
+                    personas por genero en cada uno de los paises, donde siempre se muestra el genero dominante de un determinado criterio evaluativo. </p>
+            </div>
+        </div>
+
+        <div class="case">
+            <h2>Codificación visual e interacciones</h2>
+            <div class="response">
+                <h4>Tarea 1: Genero preponderante en cada uno de los paises geograficamente </h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta: Para representar los generos, se utilizan, por una parte, la area de un determinado pais al que pertenece
+                    un determinado genero (Visualizacion 1), mientras que en la visualizacion 2 se pueden visualizar ambos generos mediante nodos
+                    conectados entre si, los cuales a su vez estan escalados para poder apreciar comparativamente la cantidad por paises y generos.            
+                </h4>
+                <p>
+                    <p>se utiliza para ello, dos funciones (CreateWorldMap y Draw(Criterio_evaluativo)). Primero se filtran los datos mediantes
+                        los criterios de evaluacion y mediante los filtros (Deben elegirse siempre los 3 filtros: Categoria (Criterio evaluativo), year y Gender). Esto es realizado por
+                    Draw(Criterio_evaluativo)</p>
+                    <p>En segundo lugar, se crea un mapa interactivo (CreateWorldMap) y se dibuja mediante el dataset filtrado, el cual aglomera informacion tanto para
+                        genero femenino como masculino. </p>
+                    <p> Para representar el mapa se utiliza la proyeccion 'geoWinkel3', ya que genera un cartograma muy intuitivo para los usuarios
+                    , y que en combinacion con el zoom, permite visualizar con mayor detalle los bordes de cada uno de los paises. </p>
+                    <p> En cuanto a los colores, se decide representar con colores (Rosado y Verde) el genero dominante de cada uno de los paises. En general,
+                        para ambas visualizaciones, se utiliza el color rosa para el genero femenino y verde para el genero masculino. </p>
+                    <p>
+                        Las cantidades, y los criterios evaluativos se muestran mediante un tooltip, el cual en la visualizacion 1 muestra el nombre del Pais
+                        y la cantidad de personas segun un criterio evaluativo por genero, mientras que en la visualizacion 2 muestra la cantidad y el criterio evaluativo
+                        'mas comun'
+                        En la visualizacion 2, la cantidad de personas se representa con el tamaño de los nodos. Esto permite ver que tan desigual es la proporcion de personas
+                        por genero en cada uno de los paises.
+                    </p>
+            </div>
+            <div class="response">
+                <h4> Tarea 2: filtrado de datos</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>Para obtener los valores 'mas comunes' se calcula el promedio de cada uno de los paises (cantidad de personas de un mismo genero para un determinado 
+                    año), y el criterio evaluativo mas comun es aquel asociado a la mayor cantidad de personas. Para ello se utiliza .Filter (Filtramos por Year y Gender),
+                    luego calculamos la media y el mas comun mediante el uso de Rollup. </p>
+                <p>Este proceso se realiza tanto para genero femenino y masculino, y luego estos datos son juntados (MergeData) para asi proporcionar esos valores
+                    a la funcion que dibuja el mapa. Por lo que independiente de si en la visualizacion 2 se dedice ver los datos de un solo genero, siempre CreateWorldMap
+                    muestra los datos de ambos generos (El mas comun). </p>
+                </p>
+            </div>
+            <div class="response">
+                <h4>Tarea 3: Vinculacion de las viusualizaciones</h4>
+                <!-- Puedes agregar los P que sean necesarios -->
+                <h4>Respuesta:</h4>
+                <p>Las visualizacion 1 es dependiente de lo que realizan las funciones de la visualizacion 2 (Ya que primero hice esa visualizacion).
+                    Para visualizar los datos en las visualizacion, siempre se debe elegir primero una categoria (criterio evaluativo), luego el año y por ultimo
+                    el genero. Una vez realizado esto, es posible ver una actualizacion de ambas visualizaciones </p>
+                
+                <p> finalmente debo mencionar ciertos bugs que hay en las visualizaciones. Cuando se genera un nuevo WorldMap tras usar las cascadas de filtros,
+                    ocurre que se genera un cartograma en blanco y negro por sobre el original. Este se elimina automaticamente cuando se utiliza el panning o zoom
+                    de la visualizacion 2.
+                    Por default el mapa esta en grises
+                    <p>Me disculpo por la falta de tildes pero mi PC tiene teclado americano y no puedo hacerlas.</p>
+                </p>
+            </div>
+        </div>
+
+        <div class="case">
+            <h3>
+                <a href="vis.html">Enlace para acceder a la visualización</a>
+            </h3>
+        </div>
+        
+</body>
+
+</html>
