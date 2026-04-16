@@ -10,9 +10,6 @@ const svg = d3.select("#vis")
     .attr("width", WIDTH)
     .attr("height", HEIGHT);
 
-
-
-
 const margen = { izquierda: 50, derecho: 50, arriba: 30, abajo: 30 };
 
 
